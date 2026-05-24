@@ -1,0 +1,20 @@
+2024-01-15 08:00:01,123 - app.startup - INFO - Application started successfully
+2024-01-15 08:00:02,456 - app.database - INFO - Connected to database at sqlite:///log_analyzer.db
+2024-01-15 08:01:10,789 - app.auth - DEBUG - Token validation started for user session
+2024-01-15 08:01:11,001 - app.auth - INFO - User session validated successfully
+2024-01-15 08:05:33,214 - app.api - INFO - GET /health returned 200
+2024-01-15 08:07:45,999 - app.api - WARNING - Response time exceeded threshold: 1500ms
+2024-01-15 08:10:02,300 - app.parser - ERROR - Failed to parse line: unexpected token at position 42
+2024-01-15 08:10:02,301 - app.parser - INFO - Skipping malformed line and continuing
+2024-01-15 08:15:00,000 - app.scheduler - INFO - Scheduled job cleanup_old_entries started
+2024-01-15 08:15:00,500 - app.scheduler - INFO - Deleted 320 expired entries from database
+2024-01-15 08:20:11,777 - app.api - ERROR - Unhandled exception in POST /logs/upload: UnicodeDecodeError
+2024-01-15 08:20:11,778 - app.api - CRITICAL - Service degraded: upload pipeline unavailable
+2024-01-15 08:22:00,100 - app.api - INFO - Service recovered after restart
+2024-01-15 08:25:44,321 - app.database - WARNING - Connection pool nearing capacity: 18/20 connections in use
+2024-01-15 08:30:00,000 - app.scheduler - INFO - Scheduled job generate_daily_report started
+2024-01-15 08:30:01,200 - app.scheduler - INFO - Daily report generated: 1420 entries processed
+2024-01-15 08:35:19,654 - app.api - DEBUG - Incoming request: POST /logs/upload from 127.0.0.1
+2024-01-15 08:35:20,001 - app.parser - INFO - Parsed 58 log lines from uploaded file
+2024-01-15 08:35:20,300 - app.database - INFO - Inserted 58 entries for upload_id=abc-123
+2024-01-15 08:40:05,888 - app.api - ERROR - Database timeout on query get_entries_by_upload after 30s
