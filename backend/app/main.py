@@ -7,12 +7,14 @@ from app.models import log_entry, upload  # noqa: F401 - ensures tables are regi
 
 Base.metadata.create_all(bind=engine)
 
+# Create FastAPI app instance
 app = FastAPI(
     title="Log Analyzer API",
     description="Upload and analyze .log files.",
     version="0.1.0",
 )
 
+# Add CORS middleware
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
@@ -24,9 +26,11 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+# Include log controller router
 app.include_router(log_controller.router)
 
 
+# Health check endpoint
 @app.get("/health", tags=["health"])
 def health_check():
     return {"status": "ok"}

@@ -9,9 +9,10 @@ from app.schemas.log_entry import LogEntryRead, UploadResponse
 from app.schemas.upload import AnalyticsResponse, UploadRead
 from app.services.log_service import LogService
 
+# Prefixed
 router = APIRouter(prefix="/logs", tags=["logs"])
 
-
+# DI function
 def get_log_service(db: Session = Depends(get_db)) -> LogService:
     return LogService(db)
 
@@ -44,7 +45,7 @@ class LogController:
     @staticmethod
     @router.get("", response_model=List[LogEntryRead])
     def list_logs(
-        upload_id: Optional[str] = Query(None),
+        upload_id: Optional[str] = Query(None), # Optional - str / None
         level: Optional[str] = Query(None),
         source: Optional[str] = Query(None),
         from_date: Optional[datetime] = Query(None),

@@ -51,7 +51,7 @@ def _parse_line(line: str) -> Dict[str, Any]:
     for pattern in (_PATTERN_PYTHON, _PATTERN_BRACKET, _PATTERN_SIMPLE):
         match = pattern.match(line.strip())
         if match:
-            groups = match.groupdict()
+            groups = match.groupdict() # Named groups from regex
             return {
                 "timestamp": _parse_timestamp(groups["timestamp"]) if groups.get("timestamp") else None,
                 "level": groups.get("level", "").upper() or None,

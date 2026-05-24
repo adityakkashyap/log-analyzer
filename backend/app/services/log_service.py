@@ -23,6 +23,8 @@ class LogService:
         parsed = parse_log_lines(lines)
 
         for entry_data in parsed:
+            # Create log entry into DB by creating a LogEntryCreate object by destructuring the 
+            # entry_data dictionary and adding the upload_id
             self.repo.create_log_entry(
                 LogEntryCreate(**entry_data, upload_id=upload_id)
             )
@@ -58,6 +60,7 @@ class LogService:
             skip=skip,
             limit=limit,
         )
+        # Convert from SQLAlchemy models to Pydantic schemas
         return [LogEntryRead.model_validate(e) for e in entries]
 
     def get_uploads(self) -> List[UploadRead]:
@@ -65,8 +68,8 @@ class LogService:
         return [UploadRead.model_validate(u) for u in uploads]
 
     def get_analytics(self, upload_id: str) -> AnalyticsResponse:
-        entries = self.repo.get_entries_by_upload(upload_id)
-        if not entries:
+        total = self.repo.get_entry_count(upload_id)
+        if total == 0:
             return AnalyticsResponse(
                 upload_id=upload_id,
                 total_entries=0,
@@ -77,7 +80,7 @@ class LogService:
 
         return AnalyticsResponse(
             upload_id=upload_id,
-            total_entries=len(entries),
+            total_entries=total,
             by_level=self.repo.get_level_counts(upload_id),
             timeline=self.repo.get_timeline(upload_id),
             top_sources=self.repo.get_top_sources(upload_id),
