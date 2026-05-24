@@ -12,14 +12,15 @@ export default function LogViewerPage() {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState(null)
 
+  const PAGE_SIZE = 20
+  const [page, setPage] = useState(0)
+
   const [filters, setFilters] = useState({
     upload_id: searchParams.get('upload_id') || '',
     level: '',
     source: '',
     from_date: '',
     to_date: '',
-    skip: 0,
-    limit: 100,
   })
 
   useEffect(() => {
@@ -30,14 +31,15 @@ export default function LogViewerPage() {
     fetchLogs()
   }, [])
 
-  const fetchLogs = async () => {
+  const fetchLogs = async (currentPage = page) => {
     setLoading(true)
     setError(null)
     try {
-      // Remove empty values before sending to the API
       const params = Object.fromEntries(
         Object.entries(filters).filter(([, v]) => v !== '' && v !== null)
       )
+      params.skip = currentPage * PAGE_SIZE
+      params.limit = PAGE_SIZE
       const res = await getLogs(params)
       setLogs(res.data)
     } catch {
@@ -50,11 +52,25 @@ export default function LogViewerPage() {
   const handleFilter = (e) => {
     e.preventDefault()
     setSearchParams(filters.upload_id ? { upload_id: filters.upload_id } : {})
-    fetchLogs()
+    setPage(0)
+    fetchLogs(0)
   }
 
   const handleReset = () => {
-    setFilters({ upload_id: '', level: '', source: '', from_date: '', to_date: '', skip: 0, limit: 100 })
+    setFilters({ upload_id: '', level: '', source: '', from_date: '', to_date: '' })
+    setPage(0)
+  }
+
+  const handlePrev = () => {
+    const newPage = page - 1
+    setPage(newPage)
+    fetchLogs(newPage)
+  }
+
+  const handleNext = () => {
+    const newPage = page + 1
+    setPage(newPage)
+    fetchLogs(newPage)
   }
 
   return (
@@ -107,8 +123,12 @@ export default function LogViewerPage() {
         <div style={styles.card}>
           <div style={styles.tableHeader}>
             <span style={{ fontSize: '12px', color: '#9ca3af' }}>
-              {loading ? 'Loading...' : `${logs.length} entries`}
+              {loading ? 'Loading...' : `${logs.length} entries (page ${page + 1})`}
             </span>
+            <div style={{ display: 'flex', gap: '6px' }}>
+              <button onClick={handlePrev} disabled={page === 0} style={page === 0 ? styles.btnDisabled : styles.btnSecondary}>← Prev</button>
+              <button onClick={handleNext} disabled={logs.length < PAGE_SIZE} style={logs.length < PAGE_SIZE ? styles.btnDisabled : styles.btnSecondary}>Next →</button>
+            </div>
           </div>
           <div style={{ overflowX: 'auto' }}>
             <table style={styles.table}>
@@ -166,7 +186,8 @@ const styles = {
   btnPrimary: { background: '#4f46e5', color: '#fff', fontSize: '13px', fontWeight: '500', padding: '7px 16px', borderRadius: '6px', border: 'none', cursor: 'pointer' },
   btnSecondary: { background: '#f9fafb', color: '#374151', fontSize: '13px', fontWeight: '500', padding: '7px 14px', borderRadius: '6px', border: '1px solid #e5e7eb', cursor: 'pointer' },
   card: { background: '#fff', border: '1px solid #e5e7eb', borderRadius: '8px', overflow: 'hidden' },
-  tableHeader: { padding: '10px 16px', borderBottom: '1px solid #f3f4f6' },
+  tableHeader: { padding: '10px 16px', borderBottom: '1px solid #f3f4f6', display: 'flex', alignItems: 'center', justifyContent: 'space-between' },
+  btnDisabled: { background: '#f3f4f6', color: '#d1d5db', fontSize: '12px', padding: '5px 10px', borderRadius: '6px', border: '1px solid #e5e7eb', cursor: 'not-allowed' },
   table: { width: '100%', borderCollapse: 'collapse', fontSize: '12px' },
   thead: { background: '#f9fafb' },
   th: { padding: '8px 16px', textAlign: 'left', fontSize: '11px', fontWeight: '500', color: '#6b7280', textTransform: 'uppercase', letterSpacing: '0.04em', borderBottom: '1px solid #f3f4f6' },

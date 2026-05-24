@@ -1,20 +1,86 @@
 2024-01-15 08:00:01,123 - app.startup - INFO - Application started successfully
 2024-01-15 08:00:02,456 - app.database - INFO - Connected to database at sqlite:///log_analyzer.db
+2024-01-15 08:00:05,001 - app.config - INFO - Loaded configuration from environment
+2024-01-15 08:00:06,100 - app.config - DEBUG - DEBUG mode is enabled
 2024-01-15 08:01:10,789 - app.auth - DEBUG - Token validation started for user session
 2024-01-15 08:01:11,001 - app.auth - INFO - User session validated successfully
+2024-01-15 08:01:45,300 - app.auth - DEBUG - Refreshing token for user_id=42
+2024-01-15 08:02:00,000 - app.auth - INFO - Token refreshed for user_id=42
+2024-01-15 08:03:15,210 - app.api - DEBUG - Incoming request: GET /logs from 127.0.0.1
+2024-01-15 08:03:15,450 - app.api - INFO - GET /logs returned 200 in 240ms
 2024-01-15 08:05:33,214 - app.api - INFO - GET /health returned 200
+2024-01-15 08:06:00,000 - app.cache - DEBUG - Cache miss for key=uploads_list
+2024-01-15 08:06:00,120 - app.cache - INFO - Cache populated for key=uploads_list
 2024-01-15 08:07:45,999 - app.api - WARNING - Response time exceeded threshold: 1500ms
+2024-01-15 08:08:10,300 - app.api - DEBUG - Incoming request: GET /logs/analytics/abc-123 from 192.168.1.5
+2024-01-15 08:08:10,800 - app.api - INFO - GET /logs/analytics/abc-123 returned 200 in 500ms
+2024-01-15 08:09:00,000 - app.database - DEBUG - Running query: SELECT * FROM log_entries WHERE upload_id=abc-123
+2024-01-15 08:09:00,180 - app.database - INFO - Query returned 58 rows in 180ms
 2024-01-15 08:10:02,300 - app.parser - ERROR - Failed to parse line: unexpected token at position 42
 2024-01-15 08:10:02,301 - app.parser - INFO - Skipping malformed line and continuing
+2024-01-15 08:10:30,500 - app.parser - WARNING - 3 lines skipped due to unrecognized format
+2024-01-15 08:11:00,000 - app.api - DEBUG - Incoming request: POST /logs/upload from 10.0.0.2
+2024-01-15 08:11:00,600 - app.parser - INFO - Parsed 102 log lines from uploaded file
+2024-01-15 08:11:00,900 - app.database - INFO - Inserted 102 entries for upload_id=def-456
+2024-01-15 08:12:15,100 - app.auth - WARNING - Failed login attempt for user admin from 203.0.113.9
+2024-01-15 08:12:15,200 - app.auth - WARNING - Failed login attempt for user admin from 203.0.113.9
+2024-01-15 08:12:15,300 - app.auth - ERROR - Account locked after 3 failed attempts: user admin
+2024-01-15 08:13:00,000 - app.api - INFO - GET /health returned 200
+2024-01-15 08:14:22,400 - app.database - DEBUG - Connection pool size: 4/20
 2024-01-15 08:15:00,000 - app.scheduler - INFO - Scheduled job cleanup_old_entries started
 2024-01-15 08:15:00,500 - app.scheduler - INFO - Deleted 320 expired entries from database
+2024-01-15 08:15:01,000 - app.scheduler - DEBUG - Next cleanup scheduled in 3600s
+2024-01-15 08:16:44,700 - app.api - DEBUG - Incoming request: GET /logs?level=ERROR from 127.0.0.1
+2024-01-15 08:16:44,900 - app.api - INFO - GET /logs returned 12 filtered entries in 200ms
+2024-01-15 08:17:30,000 - app.cache - DEBUG - Cache evicted 5 stale entries
+2024-01-15 08:18:00,000 - app.database - WARNING - Slow query detected: 2100ms for get_analytics
+2024-01-15 08:19:05,500 - app.api - DEBUG - Incoming request: GET /logs/uploads from 127.0.0.1
+2024-01-15 08:19:05,700 - app.api - INFO - GET /logs/uploads returned 3 records in 200ms
 2024-01-15 08:20:11,777 - app.api - ERROR - Unhandled exception in POST /logs/upload: UnicodeDecodeError
 2024-01-15 08:20:11,778 - app.api - CRITICAL - Service degraded: upload pipeline unavailable
+2024-01-15 08:20:12,000 - app.api - ERROR - Stack trace: Traceback at parser.py line 88
+2024-01-15 08:21:00,000 - app.startup - INFO - Restarting upload service
 2024-01-15 08:22:00,100 - app.api - INFO - Service recovered after restart
+2024-01-15 08:22:30,200 - app.api - INFO - Health check passed post-restart
+2024-01-15 08:23:10,000 - app.auth - DEBUG - Token validation started for user session
+2024-01-15 08:23:10,400 - app.auth - INFO - User session validated successfully
+2024-01-15 08:24:00,000 - app.database - DEBUG - Running VACUUM on database
+2024-01-15 08:24:02,500 - app.database - INFO - VACUUM complete, freed 12MB
 2024-01-15 08:25:44,321 - app.database - WARNING - Connection pool nearing capacity: 18/20 connections in use
+2024-01-15 08:26:00,000 - app.database - ERROR - Connection pool exhausted, rejecting new connections
+2024-01-15 08:26:00,500 - app.database - INFO - Closed 5 idle connections to free pool
+2024-01-15 08:26:01,000 - app.database - INFO - Connection pool recovered: 12/20 in use
+2024-01-15 08:27:15,000 - app.api - DEBUG - Incoming request: DELETE /logs/upload/abc-123 from 127.0.0.1
+2024-01-15 08:27:15,300 - app.api - INFO - DELETE /logs/upload/abc-123 returned 204 in 300ms
+2024-01-15 08:28:00,000 - app.cache - INFO - Cache invalidated for key=uploads_list
+2024-01-15 08:29:10,000 - app.api - WARNING - Rate limit approaching for IP 192.168.1.5: 85/100 requests
 2024-01-15 08:30:00,000 - app.scheduler - INFO - Scheduled job generate_daily_report started
 2024-01-15 08:30:01,200 - app.scheduler - INFO - Daily report generated: 1420 entries processed
+2024-01-15 08:30:02,000 - app.scheduler - DEBUG - Report written to /reports/2024-01-15.json
+2024-01-15 08:31:00,000 - app.api - INFO - GET /health returned 200
+2024-01-15 08:32:44,000 - app.auth - DEBUG - Token expiry check: 45 sessions active
+2024-01-15 08:33:00,000 - app.auth - INFO - Expired 3 inactive sessions
+2024-01-15 08:34:10,000 - app.api - DEBUG - Incoming request: GET /logs?source=app.auth from 127.0.0.1
+2024-01-15 08:34:10,400 - app.api - INFO - GET /logs returned 8 filtered entries in 400ms
 2024-01-15 08:35:19,654 - app.api - DEBUG - Incoming request: POST /logs/upload from 127.0.0.1
 2024-01-15 08:35:20,001 - app.parser - INFO - Parsed 58 log lines from uploaded file
 2024-01-15 08:35:20,300 - app.database - INFO - Inserted 58 entries for upload_id=abc-123
+2024-01-15 08:36:00,000 - app.parser - DEBUG - Parser cache cleared after upload
+2024-01-15 08:37:22,100 - app.api - WARNING - Payload size 9.8MB close to 10MB limit
+2024-01-15 08:38:00,000 - app.database - DEBUG - Index rebuild triggered on log_entries table
+2024-01-15 08:38:05,000 - app.database - INFO - Index rebuild complete in 5000ms
+2024-01-15 08:39:00,000 - app.api - INFO - GET /health returned 200
 2024-01-15 08:40:05,888 - app.api - ERROR - Database timeout on query get_entries_by_upload after 30s
+2024-01-15 08:40:06,000 - app.api - ERROR - Returning 503 to client due to database timeout
+2024-01-15 08:41:00,000 - app.database - INFO - Query timeout resolved, connections stable
+2024-01-15 08:42:15,000 - app.api - DEBUG - Incoming request: GET /logs/analytics/def-456 from 10.0.0.2
+2024-01-15 08:42:16,000 - app.api - INFO - GET /logs/analytics/def-456 returned 200 in 1000ms
+2024-01-15 08:43:00,000 - app.scheduler - DEBUG - Checking for pending background jobs
+2024-01-15 08:44:10,000 - app.auth - INFO - New user registered: user_id=99
+2024-01-15 08:45:00,000 - app.api - INFO - GET /health returned 200
+2024-01-15 08:46:30,000 - app.cache - WARNING - Cache memory usage at 87%, consider increasing limit
+2024-01-15 08:47:00,000 - app.api - DEBUG - Incoming request: GET /logs?level=CRITICAL from 127.0.0.1
+2024-01-15 08:47:00,200 - app.api - INFO - GET /logs returned 1 filtered entry in 200ms
+2024-01-15 08:48:22,000 - app.database - DEBUG - Auto-checkpoint triggered on WAL file
+2024-01-15 08:49:00,000 - app.startup - INFO - System health check: all services nominal
+2024-01-15 08:50:00,000 - app.scheduler - INFO - Hourly metrics snapshot saved
