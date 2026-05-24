@@ -23,6 +23,7 @@ export default function LogViewerPage() {
     to_date: '',
   })
 
+  // Fetch uploads on component mount
   useEffect(() => {
     getUploads().then((r) => setUploads(r.data)).catch(() => {})
   }, [])
@@ -31,6 +32,7 @@ export default function LogViewerPage() {
     fetchLogs()
   }, [])
 
+  // Fetch logs with current filters and page
   const fetchLogs = async (currentPage = page) => {
     setLoading(true)
     setError(null)

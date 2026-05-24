@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { uploadLogFile } from '../services/api'
 
 export default function UploadPage() {
+  // State Setup (Rerender when value changes)
   const [dragging, setDragging] = useState(false)
   const [file, setFile] = useState(null)
   const [loading, setLoading] = useState(false)
@@ -10,6 +11,7 @@ export default function UploadPage() {
   const inputRef = useRef()
   const navigate = useNavigate()
 
+  // Handle file selection - User interaction
   const handleFile = (f) => {
     if (!f.name.endsWith('.log')) {
       setError('Only .log files are accepted.')
@@ -20,6 +22,7 @@ export default function UploadPage() {
     setFile(f)
   }
 
+  // Handle file drop
   const handleDrop = (e) => {
     e.preventDefault()
     setDragging(false)
@@ -27,6 +30,7 @@ export default function UploadPage() {
     if (f) handleFile(f)
   }
 
+  // Handle form submission
   const handleSubmit = async () => {
     if (!file) return
     setLoading(true)
